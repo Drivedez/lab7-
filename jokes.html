@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Випадковий жарт</title>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<h2>😂 Випадковий жарт</h2>
+
+<button id="loadJoke">Показати жарт</button>
+
+<p id="joke"></p>
+
+<script>
+$("#loadJoke").click(function(){
+    $.ajax({
+        url: "jokes.txt",
+        dataType: "text",
+        success: function(data){
+            let jokes = data.trim().split("\n");
+            let random = Math.floor(Math.random() * jokes.length);
+            $("#joke").text(jokes[random]);
+        }
+    });
+});
+</script>
+
+</body>
+</html>
